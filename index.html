@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TrackTime">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>TrackTime — FM 1942</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1117; --panel:#151f29; --panel2:#1b2935; --line:#2b3b49; --muted:#9aabb8; --white:#f4f7f9; --amber:#f4b942; --red:#e66b62; --green:#6dc59a; }
+    * { box-sizing:border-box }
+    body { margin:0; background:linear-gradient(180deg,#111c26 0,#0b1117 42%); color:var(--white); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; min-height:100vh; }
+    main { max-width:520px; margin:auto; padding:env(safe-area-inset-top) 18px calc(26px + env(safe-area-inset-bottom)); }
+    header { display:flex; align-items:center; justify-content:space-between; padding:22px 2px 18px; }
+    .brand { font-size:12px; letter-spacing:.22em; font-weight:800; color:var(--amber) }
+    .subbrand { color:var(--muted); font-size:11px; margin-top:5px; letter-spacing:.08em }
+    .pill { border:1px solid var(--line); border-radius:99px; padding:7px 10px; color:var(--muted); font-size:11px; }
+    h1 { font-size:29px; line-height:1.08; margin:10px 0 7px; letter-spacing:-.04em }
+    .intro { color:var(--muted); font-size:14px; line-height:1.45; margin:0 0 20px }
+    .switch { display:grid; grid-template-columns:1fr 1fr; gap:7px; background:#0c141c; padding:5px; border:1px solid var(--line); border-radius:14px; margin-bottom:16px; }
+    button { font:inherit; cursor:pointer; }
+    .switch button { border:0; border-radius:10px; padding:13px 8px; color:var(--muted); background:transparent; font-weight:700; }
+    .switch button.active { color:#101820; background:var(--amber); }
+    .status { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px; }
+    .status-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .eyebrow { color:var(--muted); text-transform:uppercase; letter-spacing:.13em; font-size:10px; font-weight:800 }
+    .unknown { color:var(--amber); font-size:12px; font-weight:900; letter-spacing:.12em; border:1px solid #775d2d; background:#352b19; border-radius:99px; padding:7px 10px; }
+    .crossing { font-size:21px; font-weight:800; margin:15px 0 4px; letter-spacing:-.025em }
+    .location { color:var(--muted); font-size:13px }
+    .rule { height:1px; background:var(--line); margin:17px 0 }
+    .note { color:#d6dee4; font-size:13px; line-height:1.5; margin:0 }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+    .metric { background:var(--panel); border:1px solid var(--line); border-radius:15px; padding:15px; min-height:105px }
+    .metric strong { display:block; font-size:25px; margin:9px 0 3px; letter-spacing:-.04em }
+    .metric span:last-child { color:var(--muted); font-size:12px }
+    .route { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; margin-top:12px; }
+    .route-head { display:flex; justify-content:space-between; align-items:center; gap:8px }
+    .route h2 { font-size:15px; margin:0 }
+    .tag { color:var(--muted); font-size:10px; border:1px solid var(--line); padding:5px 8px; border-radius:99px; }
+    .route p { color:var(--muted); font-size:13px; line-height:1.5; margin:12px 0 0 }
+    .disclaimer { color:#8293a0; font-size:11px; line-height:1.5; padding:18px 3px 0 }
+    footer { text-align:center; color:#667783; font-size:10px; letter-spacing:.12em; margin-top:22px }
+    .accent { color:var(--amber) }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="brand">TRACKTIME</div><div class="subbrand">RAIL CROSSING COMMUTE CHECK</div></div>
+    <div class="pill">BETA · PERSONAL</div>
+  </header>
+  <h1>Beat the<br><span class="accent">train delay.</span></h1>
+  <p class="intro">A quick check for your FM 1942 commute in Mont Belvieu.</p>
+
+  <div class="switch" role="group" aria-label="Commute direction">
+    <button id="workBtn" class="active" aria-pressed="true">Going to work</button>
+    <button id="homeBtn" aria-pressed="false">Heading home</button>
+  </div>
+
+  <section class="status" aria-live="polite">
+    <div class="status-top"><span class="eyebrow">FM 1942 · Union Pacific</span><span class="unknown">STATUS UNKNOWN</span></div>
+    <div class="crossing">Railroad crossing</div>
+    <div class="location">Crossing ID 762799X · Mont Belvieu, Texas</div>
+    <div class="rule"></div>
+    <p class="note">We do not have a verified live train feed connected yet. TrackTime will not label this crossing clear until a trusted source confirms it.</p>
+  </section>
+
+  <div class="grid">
+    <div class="metric"><span class="eyebrow">Normal drive</span><strong id="normalTime">~7 min</strong><span>Baseline estimate · not live traffic</span></div>
+    <div class="metric"><span class="eyebrow">Train delay</span><strong>—</strong><span>Waiting for verified data</span></div>
+  </div>
+
+  <section class="route">
+    <div class="route-head"><h2 id="routeTitle">Route to work</h2><span class="tag">BASELINE ROUTE</span></div>
+    <p id="routeDescription">Eagle Drive / TX 146 → Energy Transfer Frac 4/5. Approx. 3.8 miles and 7.2 minutes under normal conditions.</p>
+  </section>
+
+  <section class="route">
+    <div class="route-head"><h2>Alternate route</h2><span class="tag">NOT CONNECTED</span></div>
+    <p>Alternate-route time and savings will appear here after we connect a routing source. No detour recommendation will be made from guessed times.</p>
+  </section>
+
+  <p class="disclaimer">Prototype only. This version does not detect trains, read railroad signals, provide live traffic, or send alerts. Always obey crossing signals and never attempt to go around lowered gates.</p>
+  <footer>TRACKTIME · FM 1942 · MONT BELVIEU, TX</footer>
+</main>
+<script>
+  const workBtn = document.getElementById('workBtn');
+  const homeBtn = document.getElementById('homeBtn');
+  function setDirection(direction) {
+    const goingToWork = direction === 'work';
+    workBtn.classList.toggle('active', goingToWork);
+    homeBtn.classList.toggle('active', !goingToWork);
+    workBtn.setAttribute('aria-pressed', String(goingToWork));
+    homeBtn.setAttribute('aria-pressed', String(!goingToWork));
+    document.getElementById('normalTime').textContent = goingToWork ? '~7 min' : '~7 min';
+    document.getElementById('routeTitle').textContent = goingToWork ? 'Route to work' : 'Route heading home';
+    document.getElementById('routeDescription').textContent = goingToWork
+      ? 'Eagle Drive / TX 146 → Energy Transfer Frac 4/5. Approx. 3.8 miles and 7.2 minutes under normal conditions.'
+      : 'Energy Transfer Frac 4/5 → Eagle Drive / TX 146. Approx. 3.8 miles and 6.6 minutes under normal conditions.';
+  }
+  workBtn.addEventListener('click', () => setDirection('work'));
+  homeBtn.addEventListener('click', () => setDirection('home'));
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>
