@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#101820">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="TrackTime">
+  <meta name="apple-mobile-web-app-title" content="DetourRail">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <title>TrackTime — FM 1942</title>
+  <title>DetourRail — FM 1942</title>
   <style>
     :root { color-scheme: dark; --bg:#0b1117; --panel:#151f29; --panel2:#1b2935; --line:#2b3b49; --muted:#9aabb8; --white:#f4f7f9; --amber:#f4b942; --red:#e66b62; --green:#6dc59a; }
     * { box-sizing:border-box }
@@ -50,11 +50,11 @@
 <body>
 <main>
   <header>
-    <div><div class="brand">TRACKTIME</div><div class="subbrand">RAIL CROSSING COMMUTE CHECK</div></div>
+    <div><div class="brand">DETOURRAIL</div><div class="subbrand">KNOW BEFORE YOU GO</div></div>
     <div class="pill">BETA · PERSONAL</div>
   </header>
   <h1>Beat the<br><span class="accent">train delay.</span></h1>
-  <p class="intro">A quick check for your FM 1942 commute in Mont Belvieu.</p>
+  <p class="intro">Railroad crossing awareness and alternate-route planning for your FM 1942 commute.</p>
 
   <div class="switch" role="group" aria-label="Commute direction">
     <button id="workBtn" class="active" aria-pressed="true">Going to work</button>
@@ -66,7 +66,7 @@
     <div class="crossing">Railroad crossing</div>
     <div class="location">Crossing ID 762799X · Mont Belvieu, Texas</div>
     <div class="rule"></div>
-    <p class="note">We do not have a verified live train feed connected yet. TrackTime will not label this crossing clear until a trusted source confirms it.</p>
+    <p class="note">We do not have a verified live train feed connected yet. DetourRail will not label this crossing clear until a trusted source confirms it.</p>
   </section>
 
   <div class="grid">
@@ -85,7 +85,7 @@
   </section>
 
   <p class="disclaimer">Prototype only. This version does not detect trains, read railroad signals, provide live traffic, or send alerts. Always obey crossing signals and never attempt to go around lowered gates.</p>
-  <footer>TRACKTIME · FM 1942 · MONT BELVIEU, TX</footer>
+  <footer>DETOURRAIL · FM 1942 · MONT BELVIEU, TX</footer>
 </main>
 <script>
   const workBtn = document.getElementById('workBtn');

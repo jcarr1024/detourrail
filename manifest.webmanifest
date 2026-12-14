@@ -1,11 +1,11 @@
 {
-  "name": "TrackTime \u2014 FM 1942",
-  "short_name": "TrackTime",
+  "name": "DetourRail \u2014 FM 1942",
+  "short_name": "DetourRail",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0b1117",
   "theme_color": "#101820",
-  "description": "Personal railroad crossing commute check for FM 1942 in Mont Belvieu, Texas.",
+  "description": "Railroad crossing awareness and alternate-route planning for FM 1942 in Mont Belvieu, Texas.",
   "icons": [
     {
       "src": "icon.svg",
