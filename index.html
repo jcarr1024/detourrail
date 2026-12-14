@@ -45,6 +45,50 @@
     .disclaimer { color:#8293a0; font-size:11px; line-height:1.5; padding:18px 3px 0 }
     footer { text-align:center; color:#667783; font-size:10px; letter-spacing:.12em; margin-top:22px }
     .accent { color:var(--amber) }
+/* MY LOCATIONS */
+.locations {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  margin:14px 0;
+}
+.locations h2 {
+  font-size:17px;
+  margin:0 0 8px;
+}
+.locations label {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin:14px 0 7px;
+}
+.locations input {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#0c141c;
+  color:var(--white);
+  font-size:15px;
+}
+.location-action {
+  width:100%;
+  padding:13px;
+  margin-top:12px;
+  border:0;
+  border-radius:10px;
+  background:var(--amber);
+  color:#101820;
+  font-weight:800;
+}
+.location-message {
+  color:var(--green);
+  font-size:12px;
+  margin-top:12px;
+  line-height:1.5;
+}
+
   </style>
 </head>
 <body>
@@ -60,6 +104,31 @@
     <button id="workBtn" class="active" aria-pressed="true">Going to work</button>
     <button id="homeBtn" aria-pressed="false">Heading home</button>
   </div>
+
+<section class="locations">
+  <h2>My Locations</h2>
+  <p class="intro">Plan your trip before you hit the road.</p>
+
+  <label for="startAddress">Starting Address</label>
+  <input id="startAddress" type="text"
+    placeholder="Enter starting address">
+
+  <label for="destinationAddress">Destination</label>
+  <input id="destinationAddress" type="text"
+    placeholder="Enter destination">
+
+  <button class="location-action" id="findLocations">
+    Find My Locations
+  </button>
+
+  <button class="location-action" id="saveLocations">
+    Save My Locations
+  </button>
+
+  <div class="location-message" id="locationMessage"></div>
+  <a id="routeMap" target="_blank"
+    rel="noopener" hidden>Open Route Map</a>
+</section>
 
   <section class="status" aria-live="polite">
     <div class="status-top"><span class="eyebrow">FM 1942 · Union Pacific</span><span class="unknown">STATUS UNKNOWN</span></div>
@@ -107,6 +176,70 @@
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
   }
+// DETOURRAIL LOCATION FUNCTIONS
+(function () {
+  const start = document.getElementById('startAddress');
+  const destination = document.getElementById('destinationAddress');
+  const message = document.getElementById('locationMessage');
+  const map = document.getElementById('routeMap');
+  const findButton = document.getElementById('findLocations');
+
+  function saveLocations() {
+    localStorage.setItem('detourrailLocations', JSON.stringify({
+      start: start.value.trim(),
+      destination: destination.value.trim()
+    }));
+    message.textContent = 'Locations saved on this device!';
+  }
+
+  document.getElementById('saveLocations').addEventListener('click', saveLocations);
+
+  const saved = JSON.parse(localStorage.getItem('detourrailLocations') || '{}');
+  start.value = saved.start || '';
+  destination.value = saved.destination || '';
+
+  async function findAddress(address) {
+    const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=' + encodeURIComponent(address);
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Address service unavailable.');
+    const results = await response.json();
+    if (!results.length) throw new Error('Address not found: ' + address);
+    return results[0];
+  }
+
+  findButton.addEventListener('click', async function () {
+    const from = start.value.trim();
+    const to = destination.value.trim();
+
+    if (!from || !to) {
+      message.textContent = 'Please enter both addresses.';
+      return;
+    }
+
+    findButton.disabled = true;
+    message.textContent = 'Finding your locations...';
+    map.hidden = true;
+
+    try {
+      const a = await findAddress(from);
+
+      await new Promise(resolve => setTimeout(resolve, 1100));
+
+      const b = await findAddress(to);
+
+      map.href = 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route='
+        + a.lat + '%2C' + a.lon + '%3B' + b.lat + '%2C' + b.lon;
+
+      map.hidden = false;
+      message.textContent = 'Both addresses found! Your route is ready.';
+    } catch (error) {
+      message.textContent = error.message + ' Please try again.';
+    } finally {
+      findButton.disabled = false;
+    }
+  });
+})();
+
 </script>
 </body>
 </html>
