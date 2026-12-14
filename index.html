@@ -160,7 +160,22 @@
   const workBtn = document.getElementById('workBtn');
   const homeBtn = document.getElementById('homeBtn');
   function setDirection(direction) {
-    const goingToWork = direction === 'work';
+    const goingToWork = direction === 'work';const savedLocations = JSON.parse(
+  localStorage.getItem('detourrailLocations') || 'null'
+);
+
+if (savedLocations) {
+  const startAddress = document.getElementById('startAddress');
+  const destinationAddress = document.getElementById('destinationAddress');
+
+  if (goingToWork) {
+    startAddress.value = savedLocations.start || '';
+    destinationAddress.value = savedLocations.destination || '';
+  } else {
+    startAddress.value = savedLocations.destination || '';
+    destinationAddress.value = savedLocations.start || '';
+  }
+}
     workBtn.classList.toggle('active', goingToWork);
     homeBtn.classList.toggle('active', !goingToWork);
     workBtn.setAttribute('aria-pressed', String(goingToWork));
