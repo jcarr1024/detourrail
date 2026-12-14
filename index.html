@@ -272,6 +272,28 @@ if (savedLocations) {
       findButton.disabled = false;
     }
   });
+  // SAVE HOME, WORK AND SCHOOL
+const homePlace = document.getElementById('homePlace');
+const workPlace = document.getElementById('workPlace');
+const schoolPlace = document.getElementById('schoolPlace');
+
+const savedPlaces = JSON.parse(
+  localStorage.getItem('detourrailSavedPlaces') || '{}'
+);
+
+homePlace.value = savedPlaces.home || '';
+workPlace.value = savedPlaces.work || '';
+schoolPlace.value = savedPlaces.school || '';
+
+document.getElementById('savePlaces').addEventListener('click', () => {
+  localStorage.setItem('detourrailSavedPlaces', JSON.stringify({
+    home: homePlace.value.trim(),
+    work: workPlace.value.trim(),
+    school: schoolPlace.value.trim()
+  }));
+
+  message.textContent = 'Home, Work and School addresses saved!';
+});
 })();
 
 </script>
